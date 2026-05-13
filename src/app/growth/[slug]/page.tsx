@@ -9,8 +9,9 @@ export async function generateStaticParams() {
   }))
 }
 
-export default function GrowthPostPage({ params }: { params: { slug: string } }) {
-  const { data, content } = getPostBySlug('growth', params.slug)
+export default async function GrowthPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const { data, content } = getPostBySlug('growth', slug)
 
   return (
     <div>

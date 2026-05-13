@@ -9,8 +9,9 @@ export async function generateStaticParams() {
   }))
 }
 
-export default function BookPostPage({ params }: { params: { slug: string } }) {
-  const { data, content } = getPostBySlug('books', params.slug)
+export default async function BookPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const { data, content } = getPostBySlug('books', slug)
 
   return (
     <div>
